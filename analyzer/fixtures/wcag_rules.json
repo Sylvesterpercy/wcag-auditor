@@ -516,5 +516,369 @@
       "fix_suggestion": "Add confirmation steps, review pages, or undo functionality for important form submissions.",
       "is_active": true
     }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 38,
+    "fields": {
+      "wcag_id": "1.2.3",
+      "title": "Audio Description or Media Alternative (Prerecorded)",
+      "level": "A",
+      "category": "Perceivable",
+      "check_type": "deterministic",
+      "description": "An alternative for time-based media or audio description of prerecorded video content is provided.",
+      "fix_suggestion": "Add an audio description track or a text alternative for all prerecorded video content.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 39,
+    "fields": {
+      "wcag_id": "1.2.5",
+      "title": "Audio Description (Prerecorded)",
+      "level": "AA",
+      "category": "Perceivable",
+      "check_type": "deterministic",
+      "description": "Audio description is provided for all prerecorded video content in synchronized media.",
+      "fix_suggestion": "Add an audio description track (kind='descriptions') to all video elements.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 40,
+    "fields": {
+      "wcag_id": "1.3.4",
+      "title": "Orientation",
+      "level": "AA",
+      "category": "Perceivable",
+      "check_type": "deterministic",
+      "description": "Content does not restrict its view and operation to a single display orientation.",
+      "fix_suggestion": "Remove CSS that locks orientation (e.g. transform: rotate) and avoid orientation-specific media queries that hide content.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 41,
+    "fields": {
+      "wcag_id": "1.3.5",
+      "title": "Identify Input Purpose",
+      "level": "AA",
+      "category": "Perceivable",
+      "check_type": "deterministic",
+      "description": "The purpose of each input field collecting personal information can be programmatically determined.",
+      "fix_suggestion": "Add autocomplete attributes to form inputs (e.g. autocomplete='name', 'email', 'tel', 'street-address').",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 42,
+    "fields": {
+      "wcag_id": "2.4.5",
+      "title": "Multiple Ways",
+      "level": "AA",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "More than one way is available to locate a web page within a set of web pages.",
+      "fix_suggestion": "Provide a search function, site map, or table of contents to help users find content.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 43,
+    "fields": {
+      "wcag_id": "3.1.2",
+      "title": "Language of Parts",
+      "level": "AA",
+      "category": "Understandable",
+      "check_type": "deterministic",
+      "description": "The human language of each passage or phrase in the content can be programmatically determined.",
+      "fix_suggestion": "Add lang attributes to elements containing content in a different language than the page default.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 44,
+    "fields": {
+      "wcag_id": "3.2.4",
+      "title": "Consistent Identification",
+      "level": "AA",
+      "category": "Understandable",
+      "check_type": "heuristic",
+      "description": "Components that have the same functionality within a set of web pages are identified consistently.",
+      "fix_suggestion": "Use consistent labels, names, and icons for components that perform the same function across pages.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 45,
+    "fields": {
+      "wcag_id": "4.1.3",
+      "title": "Status Messages",
+      "level": "AA",
+      "category": "Robust",
+      "check_type": "deterministic",
+      "description": "Status messages can be programmatically determined through role or properties so they can be announced without receiving focus.",
+      "fix_suggestion": "Add role='status', role='alert', or aria-live attributes to elements that display status messages.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 46,
+    "fields": {
+      "wcag_id": "2.1.4",
+      "title": "Character Key Shortcuts",
+      "level": "A",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "If a keyboard shortcut is implemented using only letter, punctuation, number, or symbol characters, a mechanism exists to turn it off or remap it.",
+      "fix_suggestion": "Ensure single-character keyboard shortcuts can be turned off or remapped by the user.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 47,
+    "fields": {
+      "wcag_id": "2.5.2",
+      "title": "Pointer Cancellation",
+      "level": "A",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "For functionality that can be operated using a single pointer, at least one of the following is true: no down-event, abort/undo, up-reversal, or essential.",
+      "fix_suggestion": "Trigger actions on the up-event (mouseup/touchend) rather than the down-event (mousedown/touchstart) to allow cancellation.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 48,
+    "fields": {
+      "wcag_id": "2.5.4",
+      "title": "Motion Actuation",
+      "level": "A",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "Functionality triggered by device motion can also be operated by UI components, and the motion trigger can be disabled.",
+      "fix_suggestion": "Provide UI alternatives for any functionality triggered by device motion (shake, tilt). Allow users to disable motion triggers.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 49,
+    "fields": {
+      "wcag_id": "2.4.8",
+      "title": "Location",
+      "level": "AA",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "Information about the user's location within a set of web pages is available.",
+      "fix_suggestion": "Add a breadcrumb navigation with aria-label='breadcrumb' or a site map link to help users understand their location.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 50,
+    "fields": {
+      "wcag_id": "2.4.9",
+      "title": "Link Purpose (Link Only)",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "A mechanism is available to allow the purpose of each link to be identified from link text alone.",
+      "fix_suggestion": "Replace vague link text like 'click here', 'read more', or 'more' with descriptive text that makes sense out of context.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 51,
+    "fields": {
+      "wcag_id": "2.4.10",
+      "title": "Section Headings",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "deterministic",
+      "description": "Section headings are used to organize the content.",
+      "fix_suggestion": "Add descriptive headings to major content sections. Ensure the page has at least one h1 and uses headings to structure content.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 52,
+    "fields": {
+      "wcag_id": "3.1.5",
+      "title": "Reading Level",
+      "level": "AAA",
+      "category": "Understandable",
+      "check_type": "deterministic",
+      "description": "When text requires reading ability more advanced than lower secondary education level, supplemental content or a simpler version is available.",
+      "fix_suggestion": "Simplify complex text or provide a plain-language summary. Aim for a Flesch-Kincaid grade level of 8 or below.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 53,
+    "fields": {
+      "wcag_id": "1.4.13",
+      "title": "Content on Hover or Focus",
+      "level": "AA",
+      "category": "Perceivable",
+      "check_type": "heuristic",
+      "description": "Where receiving and then removing pointer hover or keyboard focus triggers additional content to become visible and then hidden, the additional content is dismissible, hoverable, and persistent.",
+      "fix_suggestion": "Ensure tooltips and hover content can be dismissed without moving focus, remain visible when hovered, and persist until dismissed.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 54,
+    "fields": {
+      "wcag_id": "3.1.4",
+      "title": "Abbreviations",
+      "level": "AAA",
+      "category": "Understandable",
+      "check_type": "deterministic",
+      "description": "A mechanism for identifying the expanded form or meaning of abbreviations is available.",
+      "fix_suggestion": "Wrap abbreviations in <abbr title='expanded form'> elements so their meaning is accessible.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 55,
+    "fields": {
+      "wcag_id": "3.3.5",
+      "title": "Help",
+      "level": "AAA",
+      "category": "Understandable",
+      "check_type": "heuristic",
+      "description": "Context-sensitive help is available for user input.",
+      "fix_suggestion": "Provide help text, examples, or links to documentation near form fields or error messages.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 56,
+    "fields": {
+      "wcag_id": "2.3.3",
+      "title": "Animation from Interactions",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "heuristic",
+      "description": "Motion animation triggered by user interaction can be disabled, unless animation is essential to the functionality.",
+      "fix_suggestion": "Provide an option to disable animations or respect prefers-reduced-motion CSS media feature.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 57,
+    "fields": {
+      "wcag_id": "2.5.5",
+      "title": "Target Size (Enhanced)",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "heuristic",
+      "description": "Interactive elements are at least 44 x 44 CSS pixels in size.",
+      "fix_suggestion": "Ensure all buttons, links, and interactive elements have a minimum size of 44x44 CSS pixels.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 58,
+    "fields": {
+      "wcag_id": "1.4.8",
+      "title": "Visual Presentation",
+      "level": "AAA",
+      "category": "Perceivable",
+      "check_type": "heuristic",
+      "description": "Visual presentation of text includes line height at least 1.5, word spacing at least 0.16em, letter spacing at least 0.12em, and justified text is not used.",
+      "fix_suggestion": "Apply proper line height, word spacing, letter spacing, and avoid full text justification for better readability.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 59,
+    "fields": {
+      "wcag_id": "2.1.3",
+      "title": "Keyboard (No Exception)",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "browser_automation",
+      "description": "All functionality is operable through keyboard interface, with no exceptions.",
+      "fix_suggestion": "Ensure all interactive elements, including dynamic content, are fully keyboard accessible.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 60,
+    "fields": {
+      "wcag_id": "2.2.3",
+      "title": "No Timing",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "browser_automation",
+      "description": "Timing is not an essential part of the event or activity, except for non-web activities.",
+      "fix_suggestion": "Remove or make optional any time-based constraints on user interactions.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 61,
+    "fields": {
+      "wcag_id": "2.2.4",
+      "title": "Interruptions (Minimum)",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "browser_automation",
+      "description": "Interruptions can be deferred or suppressed by the user, except for emergency alerts.",
+      "fix_suggestion": "Provide controls to pause, dismiss, or reschedule non-emergency interruptions.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 62,
+    "fields": {
+      "wcag_id": "2.2.5",
+      "title": "Re-authenticating (Session)",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "browser_automation",
+      "description": "When an authenticated session expires, the user can re-authenticate and continue without loss of data.",
+      "fix_suggestion": "Save form data and page state before session timeout; restore it after re-authentication.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "analyzer.rule",
+    "pk": 63,
+    "fields": {
+      "wcag_id": "2.2.6",
+      "title": "Timeouts",
+      "level": "AAA",
+      "category": "Operable",
+      "check_type": "browser_automation",
+      "description": "The user is warned of the duration of any user inactivity that could cause loss of data.",
+      "fix_suggestion": "Display a warning before session timeout with countdown timer and options to extend.",
+      "is_active": true
+    }
   }
 ]

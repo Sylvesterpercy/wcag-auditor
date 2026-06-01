@@ -1,3 +1,4 @@
+import logging
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse, urldefrag
@@ -6,6 +7,8 @@ from threading import Lock
 from django.utils import timezone
 from django.conf import settings
 from .models import Page
+
+logger = logging.getLogger(__name__)
 
 
 class CrawlerEngine:
@@ -17,7 +20,7 @@ class CrawlerEngine:
         self.max_pages = project.max_pages
         self.visited = set()
         self.visited_lock = Lock()
-        self.timeout = getattr(settings, 'CRAWLER_TIMEOUT', 6)
+        self.timeout = getattr(settings, 'CRAWLER_TIMEOUT', 10)  # Changed from 6 to match settings.py
         self.workers = getattr(settings, 'CRAWLER_WORKERS', 5)
 
         self.session = requests.Session()
@@ -54,12 +57,21 @@ class CrawlerEngine:
             resp = self.session.get(url, timeout=(4, self.timeout), allow_redirects=True)
             content_type = resp.headers.get('Content-Type', '')
             if 'text/html' not in content_type:
+                logger.debug(f'Skipping non-HTML content from {url}: {content_type}')
                 return url, resp.status_code, ''
             html = resp.text
             if len(html) > 500_000:
+                logger.warning(f'HTML from {url} truncated from {len(html)} to 500000 bytes')
                 html = html[:500_000]
             return url, resp.status_code, html
-        except Exception:
+        except requests.Timeout:
+            logger.warning(f'Timeout fetching {url}')
+            return url, None, None
+        except requests.RequestException as e:
+            logger.warning(f'Request error fetching {url}: {str(e)}')
+            return url, None, None
+        except Exception as e:
+            logger.exception(f'Unexpected error fetching {url}: {str(e)}')
             return url, None, None
 
     def run(self, on_page_saved=None):
@@ -95,9 +107,13 @@ class CrawlerEngine:
 
             for url, (status_code, html, depth) in results.items():
                 if html is None:
+                    # Only store status_code if it's not None to avoid query issues
+                    defaults = {'status': 'failed'}
+                    if status_code is not None:
+                        defaults['status_code'] = status_code
                     Page.objects.update_or_create(
                         project=self.project, url=url,
-                        defaults={'status': 'failed', 'status_code': status_code}
+                        defaults=defaults
                     )
                     pages_crawled += 1
                     if on_page_saved:

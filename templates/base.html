@@ -186,7 +186,7 @@
     <!-- Sidebar navigation panel -->
     <div class="sidebar">
         <a href="/" class="brand">
-            <i class="bi bi-shield-check"></i> <span>Auditor</span>
+            <i class="bi bi-shield-check"></i> <span>WCAG Auditor</span>
         </a>
         <nav>
             <a href="/" {% if request.path == '/' %}class="active"{% endif %}>
@@ -216,9 +216,12 @@
             <a href="/accounts/profile/" {% if request.path == '/accounts/profile/' %}class="active"{% endif %}>
                 <i class="bi bi-person-badge-fill"></i> <span>{{ user.username }}</span>
             </a>
-            <a href="/accounts/logout/">
-                <i class="bi bi-box-arrow-left"></i> <span>Logout</span>
-            </a>
+            <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;margin:0;width:100%;text-align:left;display:flex;align-items:center;gap:0.5rem;">
+                    <i class="bi bi-box-arrow-left"></i> <span>Logout</span>
+                </button>
+            </form>
             {% else %}
             <a href="/accounts/login/">
                 <i class="bi bi-box-arrow-in-right"></i> <span>Login</span>

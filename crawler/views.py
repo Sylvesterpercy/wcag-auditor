@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from .models import Project
@@ -36,9 +37,12 @@ def dashboard(request):
         project.compliance_pct = round((passed + partial) / analyzed * 100, 1) if analyzed > 0 else 0
 
     # stats always come from the full unfiltered set so the cards don't change when filtering
-    all_user_projects = Project.objects.filter(user=request.user)
+    all_user_projects = Project.objects.filter(user=request.user).annotate(
+        page_count=Count('pages', distinct=True)
+    )
     total_projects = all_user_projects.count()
-    total_pages = sum(p.pages.count() for p in all_user_projects.filter(status='done'))
+    # Use annotated page_count instead of N+1 queries
+    total_pages = sum(getattr(p, 'page_count', 0) for p in all_user_projects.filter(status='done'))
     total_issues = Issue.objects.filter(page__project__user=request.user).count()
     pass_pages = PageResult.objects.filter(page__project__user=request.user, compliance_status='pass').count()
     partial_pages = PageResult.objects.filter(page__project__user=request.user, compliance_status='partial').count()
@@ -62,6 +66,7 @@ def dashboard(request):
 
 
 @login_required
+@require_http_methods(['GET', 'POST'])
 def create_project(request):
     if request.method == 'POST':
         domain = request.POST.get('domain', '').strip()
@@ -105,7 +110,7 @@ def project_detail(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     pages = project.pages.all().order_by('url')
     failed_pages_count = pages.filter(status='failed').count()
-    completed_pages_count = pages.filter(status='done').count()
+    completed_pages_count = pages.filter(status='analyzed').count()
     total_issues = Issue.objects.filter(page__project=project).count()
 
     return render(request, 'crawler/project_detail.html', {
@@ -118,6 +123,7 @@ def project_detail(request, pk):
 
 
 @login_required
+@require_http_methods(['POST'])
 def start_scan(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     if request.method == 'POST':
@@ -129,6 +135,7 @@ def start_scan(request, pk):
 
 
 @login_required
+@require_http_methods(['POST'])
 def start_fast_scan(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     if request.method == 'POST':
@@ -149,6 +156,7 @@ def start_fast_scan(request, pk):
 
 
 @login_required
+@require_http_methods(['POST'])
 def rescan_project(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     if request.method == 'POST':
@@ -166,6 +174,7 @@ def rescan_project(request, pk):
 
 
 @login_required
+@require_http_methods(['GET', 'POST'])
 def delete_project(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     if request.method == 'POST':
@@ -191,6 +200,7 @@ def project_progress(request, pk):
 
 
 @login_required
+@require_http_methods(['POST'])
 def retry_failed(request, pk):
     project = get_object_or_404(Project, pk=pk, user=request.user)
     if request.method == 'POST' and project.pages.filter(status='failed').exists():

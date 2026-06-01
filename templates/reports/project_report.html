@@ -201,6 +201,12 @@
                                 {% if page.result %}
                                 <span class="status-pill {{ page.result.compliance_status }}">{{ page.result.compliance_status|upper }}</span>
                                 {% endif %}
+                                <a href="/analyzer/page/{{ page.pk }}/"
+                                   class="btn btn-sm btn-outline-secondary"
+                                   style="font-size:0.78rem; padding:3px 10px;"
+                                   onclick="event.stopPropagation();">
+                                    <i data-lucide="list" style="width:13px; height:13px;" class="me-1"></i> View Issues
+                                </a>
                                 <span class="text-muted" style="font-size:0.85rem;">{{ page.crawled_at|date:'M d, Y' }}</span>
                             </div>
                         </div>
