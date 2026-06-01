@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="mb-0">Dashboard</h4>
+      <small class="text-muted">All your accessibility audits</small>
+    </div>
+    <a href="/project/new/" class="btn btn-primary btn-sm">
+      <i data-lucide="plus-circle" class="me-1"></i> New Audit
+    </a>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-5">
+      <div class="premium-stat-card glass-card kpi-hero-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <p class="text-uppercase text-muted mb-2" style="letter-spacing:0.14em; font-size:0.75rem;">Accessibility KPI</p>
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:32px; height:32px; flex-shrink:0;" role="img" aria-label="Shield">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+                <path d="M4 5v4c0 7 4 11 8 13 4-2 8-6 8-13V5l-8-3-8 3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </g>
+            </svg>
+            <h1 class="mb-0" id="kpi-compliance">{{ compliance_pct }}%</h1>
+          </div>
+          <p class="mb-1 text-white" style="font-size:0.95rem;">Overall compliance across audited pages.</p>
+          <small class="text-muted">Combines pass and partial results from your latest audits.</small>
+        </div>
+        <div class="row g-2 mt-3">
+          <div class="col-6">
+            <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:8px 12px;">
+              <div class="text-white fw-bold" style="font-size:1rem;">{{ total_projects }}</div>
+              <div class="text-white" style="font-size:0.75rem; opacity:0.7;">Total projects</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:rgba(34,197,94,0.25); border:1px solid rgba(34,197,94,0.4); border-radius:8px; padding:8px 12px;">
+              <div class="fw-bold" style="font-size:1rem; color:#4ade80;">{{ active_projects }}</div>
+              <div class="text-white" style="font-size:0.75rem; opacity:0.7;">Active scans</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:rgba(239,68,68,0.25); border:1px solid rgba(239,68,68,0.4); border-radius:8px; padding:8px 12px;">
+              <div class="fw-bold" style="font-size:1rem; color:#f87171;">{{ failed_projects }}</div>
+              <div class="text-white" style="font-size:0.75rem; opacity:0.7;">Failed audits</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:8px 12px;">
+              <div class="fw-bold" style="font-size:1rem; color:#4ade80;">80%+</div>
+              <div class="text-white" style="font-size:0.75rem; opacity:0.7;">Target score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-7">
+      <div class="row g-3 h-100">
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="folder" class="text-primary mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold" id="kpi-projects">{{ total_projects }}</div>
+            <small class="text-muted">Total projects</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="file-search" class="text-primary mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold" id="kpi-scans">{{ total_pages }}</div>
+            <small class="text-muted">Pages analyzed</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="alert-circle" class="text-primary mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold" id="kpi-issues">{{ total_issues }}</div>
+            <small class="text-muted">Accessibility issues</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="check-circle" class="text-success mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold text-success">{{ active_projects }}</div>
+            <small class="text-muted">Active scans</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="x-circle" class="text-danger mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold text-danger">{{ failed_projects }}</div>
+            <small class="text-muted">Failed audits</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="premium-stat-card glass-card text-center p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i data-lucide="shield-check" class="text-warning mb-2" style="width:28px; height:28px;"></i>
+            <div class="h4 mb-1 fw-bold" style="color:{% if compliance_pct >= 80 %}#22c55e{% elif compliance_pct >= 50 %}#f59e0b{% else %}#ef4444{% endif %};">{{ compliance_pct }}%</div>
+            <small class="text-muted">Compliance rate</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search / Filter Bar -->
+  <form method="get" class="mb-4">
+    <div class="row g-2">
+      <div class="col-sm-6 col-md-4">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-white"><i data-lucide="search" class="text-muted"></i></span>
+          <input type="text" name="q" class="form-control" placeholder="Search by domain..." value="{{ search_query }}">
+        </div>
+      </div>
+      <div class="col-sm-4 col-md-3">
+        <select name="status" class="form-select form-select-sm">
+          <option value="">All Statuses</option>
+          <option value="pending"   {% if status_filter == 'pending'   %}selected{% endif %}>Pending</option>
+          <option value="crawling"  {% if status_filter == 'crawling'  %}selected{% endif %}>Crawling</option>
+          <option value="analyzing" {% if status_filter == 'analyzing' %}selected{% endif %}>Analyzing</option>
+          <option value="done"      {% if status_filter == 'done'      %}selected{% endif %}>Done</option>
+          <option value="failed"    {% if status_filter == 'failed'    %}selected{% endif %}>Failed</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">
+          <i data-lucide="funnel" class="me-1"></i> Filter
+        </button>
+        {% if search_query or status_filter %}
+        <a href="/" class="btn btn-outline-danger btn-sm ms-1">
+          <i data-lucide="x" class="me-1"></i> Clear
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% if search_query or status_filter %}
+    <small class="text-muted mt-2 d-block">
+      Showing {{ filtered_count }} result{{ filtered_count|pluralize }}
+      {% if search_query %} for "<strong>{{ search_query }}</strong>"{% endif %}
+      {% if status_filter %} with status <strong>{{ status_filter }}</strong>{% endif %}
+    </small>
+    {% endif %}
+  </form>
+
+  <!-- Recent Projects as Cards -->
+  {% if projects %}
+  <div class="row g-3 mb-4">
+    {% for p in projects %}
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="glass-card p-4 h-100 d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div style="min-width:0; flex:1; overflow:hidden;">
+            <a href="/project/{{ p.pk }}/"
+               class="text-decoration-none text-white fw-semibold d-block text-truncate"
+               style="font-size:0.95rem;"
+               data-bs-toggle="tooltip" title="{{ p.domain }}">{{ p.domain }}</a>
+            <small class="text-muted">{{ p.updated_at|date:"d M Y" }}</small>
+          </div>
+          <span class="badge badge-{{ p.status }} ms-2 flex-shrink-0">{{ p.status|capfirst }}</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span class="badge bg-dark">{{ p.wcag_level }}</span>
+          <span class="text-muted" style="font-size:0.85rem;">{{ p.page_count }} pages</span>
+          <span class="text-muted" style="font-size:0.85rem;">{{ p.issue_count }} issues</span>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <small class="text-muted">Compliance</small>
+            <small class="fw-semibold" style="color:{% if p.compliance_pct >= 80 %}#22c55e{% elif p.compliance_pct >= 50 %}#f59e0b{% else %}#ef4444{% endif %};">{{ p.compliance_pct }}%</small>
+          </div>
+          <div class="progress" style="height:5px; border-radius:4px; background:rgba(255,255,255,0.08);">
+            <div class="progress-bar" style="width:{{ p.compliance_pct }}%; background:{% if p.compliance_pct >= 80 %}#22c55e{% elif p.compliance_pct >= 50 %}#f59e0b{% else %}#ef4444{% endif %};"></div>
+          </div>
+        </div>
+
+        <div class="mt-auto d-flex gap-2">
+          <a href="/reports/project/{{ p.pk }}/" class="btn btn-sm btn-outline-primary flex-fill">
+            <i data-lucide="bar-chart-2" style="width:14px; height:14px;" class="me-1"></i> Report
+          </a>
+          <a href="/project/{{ p.pk }}/" class="btn btn-sm btn-outline-secondary flex-fill">
+            <i data-lucide="settings" style="width:14px; height:14px;" class="me-1"></i> Detail
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5 text-muted">
+    <i data-lucide="clipboard-x" style="font-size:48px;"></i>
+    <p class="mt-3">No audits yet.</p>
+    <a href="/project/new/" class="btn btn-primary btn-sm">
+      <i data-lucide="plus-circle" class="me-1"></i> Start your first audit
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- Recent Audits Table (compact) -->
+  {% if recent_audits %}
+  <h5 class="mb-3">Recent Audits</h5>
+  <div class="glass-card p-3">
+    <table class="table table-hover table-striped mb-0" style="table-layout: fixed; width: 100%;">
+      <thead class="table-dark">
+        <tr>
+          <th style="width: 20%;">Audit ID</th>
+          <th style="width: 30%;">Project</th>
+          <th style="width: 20%;">Date</th>
+          <th style="width: 20%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in recent_audits %}
+        <tr>
+          <td>#{{ a.id }}</td>
+          <td>{{ a.project.domain }}</td>
+          <td class="text-muted" style="font-size:12px;">{{ a.created_at|date:"d M Y" }}</td>
+          <td><span class="badge badge-{{ a.status }} text-capitalize">{{ a.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+<script>
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+</script>
+{% endblock %}

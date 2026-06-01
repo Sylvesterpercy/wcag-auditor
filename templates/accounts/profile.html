@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="report-header mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+        <div>
+            <p class="text-uppercase text-muted mb-2" style="letter-spacing:0.18em; font-size:0.75rem;">Account</p>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <i data-lucide="user-circle" style="width:24px; height:24px; color:#8b5cf6;"></i>
+                <h2 class="mb-0 text-white">Profile Settings</h2>
+            </div>
+            <p class="page-summary mb-0">Manage your account details, password, and audit performance.</p>
+        </div>
+        <a href="/reports/all/" class="btn btn-outline-secondary btn-sm align-self-start">
+            <i data-lucide="bar-chart-2" style="width:16px; height:16px;"></i> View Reports
+        </a>
+    </div>
+</div>
+
+{% if messages %}
+    {% for msg in messages %}
+    <div class="alert alert-glass alert-glass-{% if msg.tags == 'error' %}danger{% else %}{{ msg.tags }}{% endif %} mb-4" style="font-size: 14px;">
+        <i data-lucide="info" class="me-2"></i>{{ msg }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+{% if total_projects > 0 %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="premium-stat-card">
+            <div class="text-white" style="font-size:28px; font-weight:800;">{{ total_projects }}</div>
+            <div class="text-muted" style="font-size:12px; font-weight:500;"><i data-lucide="folder" class="me-1" style="width:14px; height:14px;"></i>Total Audits</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="premium-stat-card">
+            <div class="text-white" style="font-size:28px; font-weight:800;">{{ total_pages }}</div>
+            <div class="text-muted" style="font-size:12px; font-weight:500;"><i data-lucide="file" class="me-1" style="width:14px; height:14px;"></i>Pages Scanned</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="premium-stat-card">
+            <div class="text-white" style="font-size:28px; font-weight:800;">{{ total_issues }}</div>
+            <div class="text-muted" style="font-size:12px; font-weight:500;"><i data-lucide="alert-triangle" class="me-1" style="width:14px; height:14px;"></i>Issues Found</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="premium-stat-card">
+            <div class="fw-extrabold" style="font-size:28px; font-weight:800; color:{% if compliance_pct == 100 %}var(--color-pass){% elif compliance_pct >= 50 %}var(--color-partial){% else %}var(--color-fail){% endif %};">{{ compliance_pct }}%</div>
+            <div class="text-muted" style="font-size:12px; font-weight:500;"><i data-lucide="shield-check" class="me-1" style="width:14px; height:14px;"></i>Compliance Rate</div>
+        </div>
+    </div>
+</div>
+
+<div class="premium-table-container mb-5">
+    <div class="d-flex align-items-center gap-2 p-3" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <i data-lucide="clock-hour-four" style="width:18px; height:18px; color:#8b5cf6;"></i>
+        <h6 class="mb-0 text-white">Recent Audits</h6>
+    </div>
+    <div style="overflow-x: auto;">
+        <table class="table premium-table" style="table-layout: fixed; width: 100%;">
+            <thead>
+                <tr>
+                    <th style="width: 50%;">Domain</th>
+                    <th style="width: 12%;">Level</th>
+                    <th style="width: 15%;">Status</th>
+                    <th style="width: 23%;">Last Scan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in recent_projects %}
+                <tr>
+                    <td style="overflow: hidden; max-width: 0;">
+                        <div class="d-flex align-items-center gap-2">
+                            <i data-lucide="globe" style="width:16px; height:16px; color:#94a3b8;"></i>
+                            <a href="/project/{{ p.pk }}/" class="text-decoration-none text-highlight text-truncate fw-semibold" style="display: block;" data-bs-toggle="tooltip" title="{{ p.domain }}">{{ p.domain }}</a>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-dark">{{ p.wcag_level }}</span></td>
+                    <td>
+                        <span class="badge badge-premium {% if p.status == 'done' %}badge-pass{% elif p.status == 'failed' %}badge-fail{% elif p.status == 'crawling' %}badge-crawling-glow{% elif p.status == 'analyzing' %}badge-analyzing-glow{% else %}badge-neutral{% endif %}">{{ p.status|capfirst }}</span>
+                    </td>
+                    <td class="text-muted" style="font-size:12px;">{{ p.updated_at|date:"d M Y, H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="glass-card h-100">
+            <h5 class="text-white mb-3 font-weight-bold d-flex align-items-center gap-2"><i data-lucide="mail" style="width:18px; height:18px;"></i>Account Info</h5>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_info">
+                <div class="mb-3">
+                    <label class="form-label text-highlight" style="font-size: 13px; font-weight: 500;">Username</label>
+                    <input type="text" class="form-control" value="{{ user.username }}" disabled style="opacity: 0.6;">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-highlight" style="font-size: 13px; font-weight: 500;">Email Address</label>
+                    <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-2"><i data-lucide="save" class="me-1" style="width:16px; height:16px;"></i>Save Changes</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="glass-card h-100">
+            <h5 class="text-white mb-3 font-weight-bold d-flex align-items-center gap-2"><i data-lucide="lock" style="width:18px; height:18px;"></i>Change Password</h5>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+                <div class="mb-3">
+                    <label class="form-label text-highlight" style="font-size: 13px; font-weight: 500;">Current Password</label>
+                    <input type="password" name="current_password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-highlight" style="font-size: 13px; font-weight: 500;">New Password</label>
+                    <input type="password" name="new_password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-highlight" style="font-size: 13px; font-weight: 500;">Confirm New Password</label>
+                    <input type="password" name="confirm_password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-2"><i data-lucide="key" class="me-1" style="width:16px; height:16px;"></i>Update Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

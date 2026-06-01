@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Delete Project{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px;">
+    <h4 class="mb-3 text-danger"><i class="bi bi-trash me-2"></i>Delete Project</h4>
+    <p>Are you sure you want to delete <strong>{{ project.domain }}</strong>?</p>
+    <p class="text-muted" style="font-size:13px;">This will permanently delete all pages, issues and results for this project.</p>
+    <div class="d-flex gap-2 mt-4">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i> Yes, Delete
+            </button>
+        </form>
+        <a href="/project/{{ project.pk }}/" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</div>
+{% endblock %}

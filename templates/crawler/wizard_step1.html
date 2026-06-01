@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Create New Audit{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 700px;">
+    <p class="text-muted mb-1">Create New Accessibility Audit</p>
+    <h4 class="mb-3">Website audit settings</h4>
+    <p class="text-muted mb-4">Enter the details below and choose whether to run a full or quick scan.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Website URL</label>
+            <input type="url" name="domain" class="form-control" placeholder="https://example.com" required autofocus>
+            <small class="text-muted">The auditor will crawl internal links on the domain you enter.</small>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label d-block mb-2">WCAG Level</label>
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <label class="border rounded p-3 flex-fill" style="cursor:pointer;">
+                    <input type="radio" name="wcag_level" value="A" class="me-2"> <strong>Level A</strong>
+                    <div class="text-muted small ms-4">Minimum accessibility requirements.</div>
+                </label>
+                <label class="border rounded p-3 flex-fill border-primary" style="cursor:pointer;">
+                    <input type="radio" name="wcag_level" value="AA" checked class="me-2"> <strong>Level AA</strong>
+                    <div class="text-muted small ms-4">Best balance for most sites.</div>
+                </label>
+                <label class="border rounded p-3 flex-fill" style="cursor:pointer;">
+                    <input type="radio" name="wcag_level" value="AAA" class="me-2"> <strong>Level AAA</strong>
+                    <div class="text-muted small ms-4">Strictest accessibility standard.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="glass-card p-3 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <strong>Advanced settings</strong>
+                    <div class="text-muted small">Adjust scan depth and page limit.</div>
+                </div>
+                <span class="badge bg-secondary">Optional</span>
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label">Max Depth</label>
+                    <input type="number" name="max_depth" class="form-control" value="{{ default_max_depth|default:5 }}" min="1" max="10">
+                    <small class="text-muted">How many levels of links to follow. Recommended: 3–5.</small>
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label">Max Pages</label>
+                    <input type="number" name="max_pages" class="form-control" value="{{ default_max_pages|default:20 }}" min="5" max="500">
+                    <small class="text-muted">Upper limit for pages to analyze. Recommended: 20–50.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-glass alert-glass-secondary mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Estimated scan</strong>
+                    <div class="text-muted">~{{ default_max_pages|default:20 }} pages • ~{{ estimated_minutes|default:2 }} minutes</div>
+                </div>
+                <i data-lucide="clock" style="width:24px; height:24px;"></i>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2">
+            <button type="submit" name="scan_type" value="full" class="btn btn-primary flex-fill">
+                <i data-lucide="play" class="me-1"></i> Start Full Scan
+            </button>
+            <button type="submit" name="scan_type" value="quick" class="btn btn-success flex-fill">
+                <i data-lucide="zap" class="me-1"></i> Start Quick Scan
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

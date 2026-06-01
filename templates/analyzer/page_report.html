@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block title %}Page Report — {{ page.url|truncatechars:60 }}{% endblock %}
+
+{% block content %}
+
+<!-- breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+        <li class="breadcrumb-item">
+            <a href="/project/{{ page.project.pk }}/"
+               data-bs-toggle="tooltip"
+               title="{{ page.project.domain }}">
+                {{ page.project.domain|truncatechars:40 }}
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="/reports/project/{{ page.project.pk }}/">Report</a>
+        </li>
+        <li class="breadcrumb-item active">Page Issues</li>
+    </ol>
+</nav>
+
+<!-- page header -->
+<div class="d-flex align-items-start justify-content-between gap-3 mb-3" style="min-width:0;">
+    <div style="min-width:0; flex:1; overflow:hidden;">
+        <h5 class="mb-1 d-flex align-items-center gap-2" style="min-width:0;">
+            <i class="bi bi-file-earmark-text text-muted flex-shrink-0"></i>
+            <span class="text-truncate"
+                  style="min-width:0; flex:1;"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="bottom"
+                  title="{{ page.url }}">{{ page.url }}</span>
+        </h5>
+        <a href="{{ page.url }}" target="_blank" rel="noopener noreferrer"
+           class="text-muted small text-decoration-none">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Open page
+        </a>
+    </div>
+    {% if result %}
+    <div class="flex-shrink-0">
+        {% if result.compliance_status == 'pass' %}
+            <span class="badge bg-success fs-6 px-3 py-2">PASS</span>
+        {% elif result.compliance_status == 'fail' %}
+            <span class="badge bg-danger fs-6 px-3 py-2">FAIL</span>
+        {% else %}
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">PARTIAL</span>
+        {% endif %}
+        <div class="text-muted text-end mt-1" style="font-size:11px;">{{ result.total_issues }} issue{{ result.total_issues|pluralize }}</div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- severity summary bar -->
+{% if result %}
+<div class="row g-2 mb-4">
+    <div class="col-3">
+        <div class="card text-center py-2 border-danger border-2">
+            <div class="fw-bold text-danger" style="font-size:22px;">{{ counts.critical }}</div>
+            <div class="text-muted" style="font-size:11px;">Critical</div>
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="card text-center py-2 border-warning border-2">
+            <div class="fw-bold text-warning" style="font-size:22px;">{{ counts.serious }}</div>
+            <div class="text-muted" style="font-size:11px;">Serious</div>
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="card text-center py-2 border-info border-2">
+            <div class="fw-bold text-info" style="font-size:22px;">{{ counts.moderate }}</div>
+            <div class="text-muted" style="font-size:11px;">Moderate</div>
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="card text-center py-2 border-secondary border-2">
+            <div class="fw-bold text-secondary" style="font-size:22px;">{{ counts.minor }}</div>
+            <div class="text-muted" style="font-size:11px;">Minor</div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<hr class="mb-3">
+
+<!-- issues table -->
+{% if issues %}
+<div class="d-flex align-items-center justify-content-between mb-2">
+    <h6 class="mb-0 text-muted">
+        <i class="bi bi-exclamation-triangle me-1"></i> Issues ({{ issues.count }})
+    </h6>
+    <small class="text-muted">Click <i class="bi bi-code-slash"></i> to see element snippet</small>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0" style="table-layout: fixed; width: 100%;">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 8%;">Rule</th>
+                    <th style="width: 22%;">Title</th>
+                    <th style="width: 10%;">Severity</th>
+                    <th style="width: 35%;">Message / AI Explanation</th>
+                    <th style="width: 20%;">Fix</th>
+                    <th style="width: 5%;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                <!-- main issue row -->
+                <tr>
+                    <td>
+                        <span class="badge bg-dark">{{ issue.rule.wcag_id }}</span>
+                        <div style="font-size:10px; color:#999; margin-top:2px;">WCAG {{ issue.rule.level }}</div>
+                    </td>
+                    <td style="font-size:13px;">
+                        {{ issue.rule.title }}
+                    </td>
+                    <td>
+                        <span class="fw-semibold
+                            {% if issue.severity == 'critical' %}text-danger
+                            {% elif issue.severity == 'serious' %}text-warning
+                            {% elif issue.severity == 'moderate' %}text-info
+                            {% else %}text-secondary{% endif %}"
+                            style="font-size:12px;">
+                            {{ issue.severity }}
+                        </span>
+                    </td>
+                    <td style="font-size:12px;">
+                        <span class="text-muted">{{ issue.message }}</span>
+                        {% if issue.ai_explanation %}
+                        <div class="mt-1" style="font-size:11px; color:#0d6efd;">
+                            <i class="bi bi-stars me-1"></i>{{ issue.ai_explanation }}
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td style="font-size:12px;">
+                        {% if issue.ai_fix %}
+                            <span class="text-success">
+                                <i class="bi bi-wrench me-1"></i>{{ issue.ai_fix }}
+                            </span>
+                        {% elif issue.fix %}
+                            <span class="text-success">
+                                <i class="bi bi-wrench me-1"></i>{{ issue.fix }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if issue.element_snippet %}
+                        <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#snippet-{{ issue.pk }}"
+                                title="Show element">
+                            <i class="bi bi-code-slash"></i>
+                        </button>
+                        {% endif %}
+                    </td>
+                </tr>
+                <!-- collapsible snippet row -->
+                {% if issue.element_snippet %}
+                <tr class="collapse" id="snippet-{{ issue.pk }}">
+                    <td colspan="6" style="background:#f8f9fa; padding: 8px 16px;">
+                        <pre class="mb-0 small" style="white-space: pre-wrap; word-break: break-all; color:#333;">{{ issue.element_snippet }}</pre>
+                    </td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-check-circle" style="font-size:44px; color:#198754;"></i>
+    <p class="mt-3 fw-semibold">No issues found on this page.</p>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,11 @@
+django>=4.2
+djangorestframework
+celery
+redis
+psycopg2-binary
+requests
+beautifulsoup4
+groq
+python-dotenv
+xhtml2pdf
+lxml

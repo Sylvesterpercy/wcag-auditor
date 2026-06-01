@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Failed Audits{% endblock %}
+
+{% block content %}
+<div class="report-header mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+        <div class="min-w-0">
+            <p class="text-uppercase text-muted mb-2" style="letter-spacing:0.18em; font-size:0.75rem;">Failed audits</p>
+            <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+                <i data-lucide="alert-triangle" style="width:24px; height:24px; color:#f97316;"></i>
+                <h2 class="mb-0 text-white text-truncate" style="min-width:0; max-width:100%;">Failed Audits</h2>
+            </div>
+            <p class="page-summary mb-0">Projects that encountered scan issues and need review.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="status-pill fail">Attention</span>
+            <span class="badge bg-dark">{{ projects|length }} projects</span>
+        </div>
+    </div>
+</div>
+
+{% if projects %}
+<div class="glass-card report-panel">
+    <div class="table-responsive">
+        <table class="table table-borderless table-dark-custom mb-0 align-middle" style="min-width: 760px;">
+            <thead>
+                <tr>
+                    <th>Domain</th>
+                    <th>Level</th>
+                    <th>Failed At</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in projects %}
+                <tr>
+                    <td style="max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        <div class="d-flex align-items-center gap-2">
+                            <i data-lucide="x-circle" style="width:18px; height:18px; color:#f43f5e;"></i>
+                            <span class="text-truncate">{{ p.domain }}</span>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-secondary">{{ p.wcag_level }}</span></td>
+                    <td class="text-muted" style="font-size:0.9rem;">
+                        <i data-lucide="clock" style="width:14px; height:14px;"></i> {{ p.updated_at|date:"d M Y, H:i" }}
+                    </td>
+                    <td class="text-end">
+                        <a href="/project/{{ p.pk }}/" class="btn btn-sm btn-outline-warning me-1">
+                            <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i> Re-scan
+                        </a>
+                        <a href="/project/{{ p.pk }}/delete/" class="btn btn-sm btn-outline-danger">
+                            <i data-lucide="trash-2" style="width:14px; height:14px;"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i data-lucide="check-circle" style="width:48px; height:48px; color:#22c55e;"></i>
+    <p class="mt-3">No failed audits. Everything looks good!</p>
+</div>
+{% endif %}
+{% endblock %}
